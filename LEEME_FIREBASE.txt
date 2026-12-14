@@ -1,0 +1,30 @@
+VETERANOS BAHÍA DE CÁDIZ — CONEXIÓN FIREBASE (FASE 1)
+
+Proyecto Firebase configurado: alienacion-bahiacadiz
+
+QUÉ INCLUYE ESTA FASE
+- Inicio de sesión del administrador con Firebase Authentication (correo y contraseña).
+- Comprobación del rol admin en usuarios/{UID}.
+- Inicio automático de sesión anónimo para visitantes.
+- Lectura compartida en tiempo real del documento app/estado.
+- Solo el usuario cuyo documento usuarios/{UID} tenga rol = "admin" puede crear o modificar app/estado.
+- Reglas Firestore restrictivas incluidas en firestore.rules.
+
+LIMITACIÓN IMPORTANTE
+Esta fase permite que los visitantes consulten los datos sincronizados, pero las altas de asistencia y los votos MVP desde otros móviles todavía no se guardan en la nube. No usar aún como versión final para gestionar un partido entre todos. Esa parte requiere colecciones y reglas independientes para evitar que un usuario pueda modificar los datos administrativos.
+
+PASOS PARA ACTIVAR ESTA FASE
+1. En Firebase Console > Firestore Database > Reglas.
+2. Sustituye el contenido actual por el archivo firestore.rules de este ZIP.
+3. Pulsa Publicar.
+4. Mantén activados los proveedores Anonymous y Email/Password en Authentication.
+5. En Firebase Authentication, confirma que el usuario administrador existe.
+6. En Firestore > Datos, confirma usuarios/{UID} con rol (string) = admin.
+7. Sube index.html y escudo-bahia.webp juntos a un alojamiento web HTTPS.
+8. Abre la dirección publicada y entra en Administrador con el correo y contraseña de Firebase.
+
+IMPORTANTE
+- No compartas la contraseña del administrador.
+- No borres el documento usuarios/{UID}.
+- La configuración web de Firebase incluida en index.html identifica el proyecto; las reglas son las que protegen los datos.
+- Esta fase no es todavía el despliegue final de asistencia/votos compartidos.
