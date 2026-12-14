@@ -1,25 +1,14 @@
-FÚTBOL ENTRE AMIGOS - versión actualizada
+FÚTBOL ENTRE AMIGOS - actualización de goles y asistencias
 
-Contenido:
-- index.html: aplicación web adaptable a móviles.
+Cambios:
+- En el resumen del partido aparecen los jugadores debajo del nombre de AMARILLOS y AZULES.
+- Se elimina la introducción manual del marcador.
+- Para registrar un gol se selecciona primero el equipo que marca y después un jugador perteneciente a ese equipo.
+- Cada gol incrementa automáticamente el marcador del equipo seleccionado.
+- Para registrar una asistencia se selecciona primero el equipo y después un jugador de ese equipo.
+- Los goles y asistencias se muestran con el equipo y el jugador correspondiente en el resumen del partido y en el resumen de temporada.
+- Se elimina el minuto de goles y asistencias.
 
-Primer acceso:
-1. Abre index.html en el navegador.
-2. Entra en Administrador.
-3. Crea una contraseña de al menos 6 caracteres.
-4. La contraseña queda guardada en el almacenamiento local de ese navegador.
+El marcador se calcula exclusivamente a partir de los goles registrados. Si se elimina un gol, el resultado se actualiza automáticamente.
 
-Mejoras incluidas:
-- Orden de pestañas: Jugadores, Convocatoria, Equipos, MVP, Resumen del partido y Resumen temporada.
-- Dentro de Administrador: Partido, Jugadores, Datos y resumen, y Gestión del MVP.
-- Temporadas por años naturales: 2017, 2018, 2019...
-- Crear un partido abre automáticamente su convocatoria.
-- Los jugadores pueden apuntarse, pero solo el administrador puede retirar una asistencia.
-- Los candidatos al MVP se eligen únicamente entre los asistentes.
-- El administrador puede cerrar la votación MVP.
-- «Cerrar y guardar partido» permanece bloqueado hasta cerrar la votación MVP. Al cerrar el partido se bloquea la edición del resultado, goles y asistencias.
-- En el resumen de temporada, cada fecha tiene un desplegable para elegir qué partido consultar.
-- El resumen incluye equipos, resultado, goles, asistencias y clasificación MVP.
-
-IMPORTANTE:
-Esta entrega sigue funcionando en modo local: cada navegador/dispositivo conserva sus propios datos. La contraseña oculta la interfaz administrativa, pero no equivale a seguridad de servidor. Los votos anónimos solo se pueden limitar a un voto por navegador/dispositivo en este modo local. Para que varios jugadores compartan convocatoria, datos y voten desde distintos móviles, hay que conectar Firebase Authentication y Cloud Firestore con reglas de seguridad.
+IMPORTANTE: la aplicación sigue guardando datos localmente en el navegador. No sincroniza automáticamente información entre distintos móviles. La contraseña del administrador no sustituye autenticación segura en servidor.
