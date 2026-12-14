@@ -1,14 +1,14 @@
-FÚTBOL ENTRE AMIGOS - actualización de goles y asistencias
+FÚTBOL ENTRE AMIGOS - Goles / Asistencias
 
-Cambios:
-- En el resumen del partido aparecen los jugadores debajo del nombre de AMARILLOS y AZULES.
-- Se elimina la introducción manual del marcador.
-- Para registrar un gol se selecciona primero el equipo que marca y después un jugador perteneciente a ese equipo.
-- Cada gol incrementa automáticamente el marcador del equipo seleccionado.
-- Para registrar una asistencia se selecciona primero el equipo y después un jugador de ese equipo.
-- Los goles y asistencias se muestran con el equipo y el jugador correspondiente en el resumen del partido y en el resumen de temporada.
-- Se elimina el minuto de goles y asistencias.
+Cambios de esta versión:
+- Se elimina la pestaña «Resumen temporada».
+- Se sustituye por «Goles / Asistencias».
+- La nueva pestaña contiene dos clasificaciones: «Goles totales» y «Asistencias totales».
+- Los totales se calculan sumando los goles y asistencias registrados por jugador en todos los partidos cuya temporada sea 2027 o posterior.
+- La clasificación se ordena de mayor a menor total; los empates se ordenan alfabéticamente.
+- Se muestran también los jugadores con cero goles o asistencias.
+- Las clasificaciones se actualizan automáticamente al guardar cambios en partidos.
+- Las temporadas disponibles comienzan en 2027 y los partidos anteriores al 1 de enero de 2027 no se pueden crear.
+- El año de temporada se asigna automáticamente a partir del año de la fecha del partido.
 
-El marcador se calcula exclusivamente a partir de los goles registrados. Si se elimina un gol, el resultado se actualiza automáticamente.
-
-IMPORTANTE: la aplicación sigue guardando datos localmente en el navegador. No sincroniza automáticamente información entre distintos móviles. La contraseña del administrador no sustituye autenticación segura en servidor.
+La aplicación mantiene el almacenamiento local de versiones anteriores (misma clave de datos). No hay sincronización entre móviles: para eso hace falta conectar Firebase.
