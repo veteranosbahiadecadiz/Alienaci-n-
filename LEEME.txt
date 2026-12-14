@@ -1,0 +1,23 @@
+FÚTBOL ENTRE AMIGOS - versión con gestión independiente de partidos
+
+Contenido:
+- index.html: aplicación web adaptable a móviles.
+
+Primer acceso:
+1. Abre index.html en el navegador.
+2. Entra en la pestaña Administrador.
+3. Crea una contraseña de al menos 6 caracteres y guárdala.
+4. La contraseña se guarda en el almacenamiento local de ese navegador.
+
+Funciones incluidas:
+- Administración protegida por contraseña en la interfaz.
+- Creación de partidos independientes por fecha y temporada (desde 2017).
+- Convocatoria asociada a cada partido y máximo de 26 asistentes.
+- Generación administrativa de equipos AMARILLOS y AZULES, máximo 13 por equipo, con reparto orientado a equilibrar valoración y posiciones y respetando el orden de prioridad de antigüedad.
+- Compartir los equipos creados por WhatsApp.
+- Resumen público por fecha; solo aparece cuando el administrador guarda los datos.
+- Candidatos MVP seleccionados por el administrador, votación anónima por dispositivo, porcentajes visibles y cierre administrativo de la votación.
+- Resumen de temporada con los partidos, equipos, resultado, goles, asistencias y MVP.
+
+IMPORTANTE:
+Esta entrega funciona en modo local: cada navegador/dispositivo conserva sus propios datos. La contraseña oculta la interfaz administrativa, pero no equivale a seguridad de servidor. Los votos anónimos solo se pueden limitar a un voto por navegador/dispositivo en este modo local. Para que varios jugadores usen la misma convocatoria, compartan datos y voten desde distintos móviles, hay que conectar Firebase Authentication y Cloud Firestore con reglas de seguridad. No publiques esta versión como sistema multiusuario seguro sin esa conexión.
