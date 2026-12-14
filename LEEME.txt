@@ -19,3 +19,10 @@ Nombre: Veteranos Bahía de Cádiz.
 El escudo está incluido como escudo-bahia.webp.
 Contraseña de administrador: Zidane1005!
 Aviso: esta contraseña protege la interfaz, pero al ser una aplicación HTML local no equivale a autenticación segura de servidor.
+
+
+ÚLTIMOS CAMBIOS
+- Convocatoria con un máximo de 30 jugadores.
+- Prioridad de antigüedad: 1 es la máxima y 5 la mínima. Si el cupo está completo, un jugador con prioridad superior puede ocupar la plaza del jugador apuntado con menor prioridad (se pide confirmación). En caso de empate, se mantiene el orden de inscripción.
+- Generación de equipos con un máximo de 26 jugadores en total (13 por equipo). Si hay más de 26 asistentes, se seleccionan los 26 con mayor prioridad de antigüedad (1 máxima, 5 mínima); los empates respetan el orden de inscripción. El reparto intenta equilibrar el número de jugadores por posición y la valoración.
+- En cada equipo, los nombres se muestran ordenados por porteros, defensas, centrocampistas, extremos y delanteros, sin mostrar etiquetas de posición. Para jugadores con varias posiciones se usa la primera según ese orden.
