@@ -1,13 +1,15 @@
-# Fútbol entre amigos — versión de desarrollo
+# Fútbol entre amigos — nueva estructura
 
-Cambios:
-- MVP oculto hasta que exista un partido y el administrador active la votación.
-- Administración de jugadores, partidos y equipos reservada al creador.
-- Posiciones: portero, defensa, lateral, centrocampista, extremo, delantero y me da igual.
-- Reparto automático de todos los asistentes; si el total es impar, un equipo tendrá uno más.
-- Registro de altas y bajas con fecha y hora; para quitarse se exige motivo.
-- Valoración privada 1–3 utilizada para equilibrar equipos.
+## Pestañas
+1. Partido: día, hora y campo.
+2. Jugadores: lista pública que muestra únicamente nombres; incluye alta con posición y valoración interna, que no aparecen en la lista.
+3. Asistencia: confirmación táctil mediante tick, con límite de 26.
+4. Equipos: lista pública de asistentes con tick verde. La generación de equipos queda bloqueada hasta configurar el acceso de administrador.
+5. Resumen del partido: marcador, goles y asistencias.
+6. MVP: espacio de votación con tres candidatos; la selección de candidatos queda pendiente de la configuración de administrador.
+7. Resumen: resultado, goles, asistencias y MVP.
 
-IMPORTANTE: este ZIP es un prototipo local. La contraseña está pendiente de definir y la seguridad real no está implementada todavía. No lo publiques ni lo uses con datos privados hasta configurar Firebase Authentication y Firestore Rules. La versión online deberá garantizar desde el servidor que solo la cuenta del creador puede modificar jugadores, crear partidos, activar MVP y generar equipos; los datos privados de valoración no deben enviarse a los navegadores de los jugadores.
-
-Los datos actuales se guardan en el navegador de un único dispositivo y no se sincronizan entre amigos.
+## Importante
+Esta entrega es un prototipo local. Guarda datos en el navegador del dispositivo y NO sincroniza los cambios entre móviles.
+La contraseña de administrador se añadirá más adelante. No se ha simulado una contraseña en JavaScript porque eso no protegería realmente las funciones.
+El archivo `firestore.rules` que se facilitó inicialmente permite lectura y escritura pública (`allow read, write: if true`). No debe publicarse así para una aplicación compartida. Antes de abrirla a todos hay que configurar Firebase Authentication y reglas que protejan las operaciones de administrador.
