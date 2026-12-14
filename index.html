@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>Fútbol entre amigos</title>
+<style>
+:root{--navy:#10233f;--blue:#1769c2;--yellow:#f4c542;--bg:#f3f6fa;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#182230}
+header{background:linear-gradient(135deg,#10233f,#174b7a);color:white;padding:22px 16px 18px}
+.wrap{max-width:980px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:.3px}header p{margin:5px 0 0;color:#d9e7f7}
+main{max-width:980px;margin:18px auto;padding:0 12px 40px}
+.panel,.card{background:white;border:1px solid #e4e9f0;border-radius:16px;padding:16px;box-shadow:0 3px 14px #10233f0b}
+.match-head{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1px solid #ccd5e1;border-radius:10px;font:inherit;background:white}
+button{border:0;border-radius:11px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--navy);color:white}.blue{background:var(--blue);color:white}.yellow{background:var(--yellow);color:#1e293b}.soft{background:#edf2f7;color:#233247}.danger{background:#fee4e2;color:#9b1c1c}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}
+.tab{white-space:nowrap;background:#e6ebf2;color:#344054}.tab.active{background:var(--navy);color:white}
+section{display:none}section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team{border-radius:14px;padding:14px;background:#fff;border:2px solid #e1e6ed}
+.team.white{border-color:#cbd5e1}.team.blueTeam{background:#eaf3ff;border-color:#1769c2}
+.team h3{margin:0 0 10px}.player{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e5eaf0}
+.small{font-size:12px;color:var(--muted)}.notice{padding:10px 12px;border-radius:10px;background:#fff7d6;color:#725400;font-size:13px;margin:12px 0}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf2f7;font-size:12px}
+.result{font-size:20px;font-weight:800}.muted{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:620px){.grid,.match-head{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>⚽ FÚTBOL ENTRE AMIGOS</h1><p>Organiza el partido, confirma asistencia y crea equipos equilibrados.</p></div></header>
+<main>
+<div class="panel">
+ <div class="row"><h2 style="margin:0;font-size:18px">Próximo partido</h2><span class="pill" id="modeTag">Modo de prueba</span></div>
+ <div class="match-head">
+  <div><label for="matchDate">Día del partido</label><input id="matchDate" type="date"></div>
+  <div><label for="matchTime">Hora</label><input id="matchTime" type="time" value="20:00"></div>
+ </div>
+ <div class="actions"><button class="primary" id="saveMatch">Guardar partido</button><button class="soft" id="resetMatch">Nuevo partido</button></div>
+ <p class="small" id="matchInfo">Indica la fecha y guarda el partido.</p>
+</div>
+<nav class="tabs" aria-label="Secciones">
+ <button class="tab active" data-tab="players">Jugadores</button>
+ <button class="tab" data-tab="attendance">Asistencia</button>
+ <button class="tab" data-tab="mvp">Votar MVP</button>
+ <button class="tab" data-tab="teams">Crear equipos</button>
+ <button class="tab" data-tab="history">Historial</button>
+</nav>
+
+<section id="players" class="active">
+ <div class="panel">
+  <h2>Registro de jugadores</h2>
+  <p class="small">Cada amigo se registra una vez. El nivel sirve para equilibrar los equipos.</p>
+  <div class="grid">
+   <div><label for="playerName">Nombre</label><input id="playerName" placeholder="Ej. Pablo"></div>
+   <div><label for="position">Posición habitual</label><select id="position"><option>Portero</option><option>Defensa</option><option>Centrocampista</option><option>Delantero</option><option>Me da igual</option></select></div>
+  </div>
+  <label for="level">Nivel futbolístico: <strong id="levelValue">5</strong>/10</label>
+  <input id="level" type="range" min="1" max="10" value="5">
+  <div class="actions"><button class="primary" id="addPlayer">Añadir jugador</button></div>
+  <div id="playersList" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<section id="attendance">
+ <div class="panel"><h2>¿Quién viene al partido?</h2><p class="small">Cada jugador puede confirmar si asiste o no.</p><div id="attendanceList"></div></div>
+</section>
+
+<section id="mvp">
+ <div class="panel"><h2>Votación al MVP</h2>
+  <p class="small">Cada participante elige a tres compañeros que asisten. No puede votarse a sí mismo. Los votos son secretos.</p>
+  <label for="voter">¿Quién está votando?</label><select id="voter"></select>
+  <div id="voteChoices"></div>
+  <div class="actions"><button class="primary" id="submitVote">Enviar voto anónimo</button><button class="soft" id="closeVote">Cerrar votación y mostrar MVP</button></div>
+  <div id="mvpResult" style="margin-top:14px"></div>
+ </div>
+</section>
+
+<section id="teams">
+ <div class="panel"><h2>Crear equipos equilibrados</h2>
+  <p class="small">Se repartirán aleatoriamente los asistentes intentando igualar la suma de niveles de ambos equipos.</p>
+  <label for="teamCount">Jugadores por equipo</label><input id="teamCount" type="number" min="1" max="30" value="7">
+  <div class="actions"><button class="blue" id="makeTeams">⚖️ Generar equipos equilibrados</button><button class="soft" id="reshuffle">Volver a sortear</button></div>
+  <div id="teamsResult" style="margin-top:16px"></div>
+ </div>
+</section>
+
+<section id="history">
+ <div class="panel"><h2>Historial</h2><p class="small">Partidos guardados en esta aplicación.</p><div id="historyList"></div></div>
+</section>
+<div class="notice" id="syncNotice">Esta primera versión funciona en modo de prueba en este dispositivo. Para que todos los amigos compartan los mismos datos, hay que conectar la base de datos online de Firebase y publicar la web.</div>
+</main>
+<script>
+const KEY='futbol-amigos-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{players:[],attendance:{},votes:{},voteClosed:false,teams:null,history:[],match:{date:'',time:'20:00'}};
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function attendees(){return state.players.filter(p=>state.attendance[p.id]==='yes')}
+function render(){
+ $('matchDate').value=state.match.date||'';$('matchTime').value=state.match.time||'20:00';
+ $('matchInfo').textContent=state.match.date?`Partido: ${state.match.date} · ${state.match.time||'Hora sin definir'}`:'Indica la fecha y guarda el partido.';
+ $('playersList').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${esc(p.position)} · Nivel ${p.level}/10</div></div><button class="danger" onclick="removePlayer('${p.id}')">Eliminar</button></div>`).join(''):'<p class="muted">Todavía no hay jugadores registrados.</p>';
+ $('attendanceList').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${esc(p.position)} · Nivel ${p.level}</div></div><div class="actions" style="margin:0"><button class="${state.attendance[p.id]==='yes'?'primary':'soft'}" onclick="setAttendance('${p.id}','yes')">Asisto</button><button class="${state.attendance[p.id]==='no'?'danger':'soft'}" onclick="setAttendance('${p.id}','no')">No voy</button></div></div>`).join(''):'<p class="muted">Registra primero a los jugadores.</p>';
+ let a=attendees();$('voter').innerHTML='<option value="">Selecciona tu nombre</option>'+a.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+ $('voteChoices').innerHTML=a.length?`<p><strong>Elige tres jugadores:</strong></p>`+a.map(p=>`<label style="display:flex;align-items:center;gap:8px;font-weight:500"><input type="checkbox" class="voteCheck" value="${p.id}" style="width:auto" ${state.voteClosed?'disabled':''}> ${esc(p.name)}</label>`).join(''):'<p class="muted">No hay asistentes confirmados.</p>';
+ $('submitVote').disabled=state.voteClosed;$('closeVote').disabled=state.voteClosed;
+ if(state.voteClosed){let scores={};Object.values(state.votes).flat().forEach(id=>scores[id]=(scores[id]||0)+1);let sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);$('mvpResult').innerHTML=sorted.length?'<h3>Resultado de la votación</h3>'+sorted.map(([id,n],i)=>`<div class="player"><strong>${i===0?'🏆 ':''}${esc(state.players.find(p=>p.id===id)?.name||'Jugador')}</strong><span>${n} votos</span></div>`).join(''):'<p>No se han recibido votos.</p>'}else $('mvpResult').innerHTML='<p class="small">El resultado aparecerá al cerrar la votación.</p>';
+ $('historyList').innerHTML=state.history.length?state.history.map(h=>`<div class="player"><strong>${esc(h.date)} · ${esc(h.time)}</strong><span>${h.white} - ${h.blue}</span></div>`).join(''):'<p class="muted">Aún no hay partidos en el historial.</p>';
+}
+window.removePlayer=id=>{state.players=state.players.filter(p=>p.id!==id);delete state.attendance[id];save()};
+window.setAttendance=(id,v)=>{state.attendance[id]=v;save()};
+$('level').oninput=()=>$('levelValue').textContent=$('level').value;
+$('addPlayer').onclick=()=>{let name=$('playerName').value.trim();if(!name)return alert('Escribe el nombre del jugador.');if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Ese jugador ya está registrado.');state.players.push({id:crypto.randomUUID(),name,position:$('position').value,level:+$('level').value});$('playerName').value='';save()};
+$('saveMatch').onclick=()=>{if(! $('matchDate').value)return alert('Selecciona el día del partido.');state.match={date:$('matchDate').value,time:$('matchTime').value};save();};
+$('resetMatch').onclick=()=>{if(!confirm('¿Crear un nuevo partido? Se guardará el partido actual en el historial si ya tiene equipos.'))return;if(state.teams)state.history.unshift({date:state.match.date,time:state.match.time,white:state.teams.white.length,blue:state.teams.blue.length});state.match={date:'',time:'20:00'};state.attendance={};state.votes={};state.voteClosed=false;state.teams=null;save();$('teamsResult').innerHTML=''};
+$('submitVote').onclick=()=>{let voter=$('voter').value,chosen=[...document.querySelectorAll('.voteCheck:checked')].map(x=>x.value);if(!voter)return alert('Selecciona quién está votando.');if(chosen.length!==3)return alert('Debes elegir exactamente tres jugadores.');if(chosen.includes(voter))return alert('No puedes votarte a ti mismo.');if(state.votes[voter])return alert('Ya has votado.');state.votes[voter]=chosen;save();alert('Voto registrado de forma anónima.')};
+$('closeVote').onclick=()=>{if(!confirm('¿Cerrar la votación? Después se mostrarán los resultados.'))return;state.voteClosed=true;save()};
+function buildTeams(){
+ let list=attendees().slice();let n=+$('teamCount').value;if(!list.length)return alert('No hay jugadores que hayan confirmado asistencia.');if(!Number.isInteger(n)||n<1)return alert('Indica un número válido de jugadores por equipo.');
+ // randomized tie-breaking, then greedy balance by skill
+ list.sort(()=>Math.random()-.5).sort((a,b)=>b.level-a.level);
+ let white=[],blue=[],sw=0,sb=0;
+ list.forEach(p=>{if(white.length>=n) {blue.push(p);sb+=p.level;return}if(blue.length>=n){white.push(p);sw+=p.level;return}if(sw<=sb){white.push(p);sw+=p.level}else{blue.push(p);sb+=p.level}});
+ state.teams={white,blue,sw,sb};save();
+ $('teamsResult').innerHTML=`<div class="grid"><div class="team white"><h3>⚪ EQUIPO BLANCO</h3>${white.map(p=>`<div class="player"><span>${esc(p.name)}</span><strong>${p.level}</strong></div>`).join('')}<p class="result">Nivel total: ${sw}</p></div><div class="team blueTeam"><h3>🔵 EQUIPO AZUL</h3>${blue.map(p=>`<div class="player"><span>${esc(p.name)}</span><strong>${p.level}</strong></div>`).join('')}<p class="result">Nivel total: ${sb}</p></div></div><p class="small">Diferencia de nivel total: ${Math.abs(sw-sb)} puntos. Puedes volver a sortear.</p>`;
+}
+$('makeTeams').onclick=buildTeams;$('reshuffle').onclick=buildTeams;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+render();
+</script>
+</body></html>
