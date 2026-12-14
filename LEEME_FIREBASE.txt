@@ -1,30 +1,28 @@
-VETERANOS BAHÍA DE CÁDIZ — CONEXIÓN FIREBASE (FASE 1)
+VETERANOS BAHÍA DE CÁDIZ — CONEXIÓN FIREBASE (FASE DE SINCRONIZACIÓN ADMINISTRADOR)
 
-Proyecto Firebase configurado: alienacion-bahiacadiz
+Contenido:
+- index.html: aplicación conectada al proyecto Firebase alienacion-bahiacadiz.
+- escudo-bahia.webp: escudo del club.
+- firestore.rules: reglas restrictivas para lectura autenticada y escritura solo del usuario con rol admin.
 
-QUÉ INCLUYE ESTA FASE
-- Inicio de sesión del administrador con Firebase Authentication (correo y contraseña).
-- Comprobación del rol admin en usuarios/{UID}.
-- Inicio automático de sesión anónimo para visitantes.
-- Lectura compartida en tiempo real del documento app/estado.
-- Solo el usuario cuyo documento usuarios/{UID} tenga rol = "admin" puede crear o modificar app/estado.
-- Reglas Firestore restrictivas incluidas en firestore.rules.
+QUÉ HACE ESTA VERSIÓN
+- Inicia sesión anónima para que los visitantes puedan leer los datos publicados.
+- Lee app/estado en tiempo real desde Firestore, por lo que las pantallas se actualizan en los móviles.
+- El administrador entra con el correo y contraseña de Firebase Authentication (Email/Password).
+- Comprueba que usuarios/{UID}.rol sea exactamente "admin".
+- Solo un administrador autenticado puede guardar el estado completo en Firestore.
+- Conserva una copia local en el navegador.
 
-LIMITACIÓN IMPORTANTE
-Esta fase permite que los visitantes consulten los datos sincronizados, pero las altas de asistencia y los votos MVP desde otros móviles todavía no se guardan en la nube. No usar aún como versión final para gestionar un partido entre todos. Esa parte requiere colecciones y reglas independientes para evitar que un usuario pueda modificar los datos administrativos.
+IMPORTANTE: FASE PARCIAL, NO ES TODAVÍA EL SISTEMA FINAL MULTIJUGADOR.
+En esta fase, los cambios administrativos se sincronizan. El registro individual de asistencia y los votos MVP por jugadores están temporalmente limitados al administrador hasta implementar perfiles de jugador y reglas seguras por UID. No se debe anunciar todavía como sistema completo de participación pública.
 
-PASOS PARA ACTIVAR ESTA FASE
-1. En Firebase Console > Firestore Database > Reglas.
-2. Sustituye el contenido actual por el archivo firestore.rules de este ZIP.
-3. Pulsa Publicar.
-4. Mantén activados los proveedores Anonymous y Email/Password en Authentication.
-5. En Firebase Authentication, confirma que el usuario administrador existe.
-6. En Firestore > Datos, confirma usuarios/{UID} con rol (string) = admin.
-7. Sube index.html y escudo-bahia.webp juntos a un alojamiento web HTTPS.
-8. Abre la dirección publicada y entra en Administrador con el correo y contraseña de Firebase.
+PASOS DE INSTALACIÓN
+1. En el repositorio GitHub Pages, sustituir index.html y escudo-bahia.webp por los de este ZIP.
+2. No subir el ZIP como tal: subir los archivos sueltos.
+3. En Firebase Authentication, mantener habilitados Anonymous y Email/Password.
+4. En Firestore > usuarios, debe existir un documento cuyo ID sea el UID exacto del usuario administrador, con rol (string) = admin.
+5. En Firestore > Rules, sustituir las reglas por firestore.rules y pulsar Publicar SOLO cuando se haya subido este index.html.
+6. Esperar la publicación de GitHub Pages y recargar la web.
+7. Para entrar en Administrador, usar el correo y contraseña del usuario Firebase creado. No usar la antigua contraseña local del panel.
 
-IMPORTANTE
-- No compartas la contraseña del administrador.
-- No borres el documento usuarios/{UID}.
-- La configuración web de Firebase incluida en index.html identifica el proyecto; las reglas son las que protegen los datos.
-- Esta fase no es todavía el despliegue final de asistencia/votos compartidos.
+La configuración Firebase incluida corresponde al proyecto alienacion-bahiacadiz indicado por el propietario.
