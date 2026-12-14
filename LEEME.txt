@@ -12,3 +12,10 @@ Cambios de esta versión:
 - El año de temporada se asigna automáticamente a partir del año de la fecha del partido.
 
 La aplicación mantiene el almacenamiento local de versiones anteriores (misma clave de datos). No hay sincronización entre móviles: para eso hace falta conectar Firebase.
+
+
+ACTUALIZACIÓN DE MARCA Y ACCESO
+Nombre: Veteranos Bahía de Cádiz.
+El escudo está incluido como escudo-bahia.webp.
+Contraseña de administrador: Zidane1005!
+Aviso: esta contraseña protege la interfaz, pero al ser una aplicación HTML local no equivale a autenticación segura de servidor.
