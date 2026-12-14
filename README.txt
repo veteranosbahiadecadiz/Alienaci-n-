@@ -1,15 +1,7 @@
-# Fútbol entre amigos — nueva estructura
+FÚTBOL ENTRE AMIGOS — actualización de temporadas
 
-## Pestañas
-1. Partido: día, hora y campo.
-2. Jugadores: lista pública que muestra únicamente nombres; incluye alta con posición y valoración interna, que no aparecen en la lista.
-3. Asistencia: confirmación táctil mediante tick, con límite de 26.
-4. Equipos: lista pública de asistentes con tick verde. La generación de equipos queda bloqueada hasta configurar el acceso de administrador.
-5. Resumen del partido: marcador, goles y asistencias.
-6. MVP: espacio de votación con tres candidatos; la selección de candidatos queda pendiente de la configuración de administrador.
-7. Resumen: resultado, goles, asistencias y MVP.
+Incluye temporadas desde 2027, jugadores organizados por cinco posiciones (con posibilidad de varias por jugador), asistencia bloqueada hasta que el administrador abra un partido, panel de administración con valoración y antigüedad de 1 a 5, equipos AMARILLOS y AZULES, registro separado de goles y asistencias y acumulado estadístico por temporada.
 
-## Importante
-Esta entrega es un prototipo local. Guarda datos en el navegador del dispositivo y NO sincroniza los cambios entre móviles.
-La contraseña de administrador se añadirá más adelante. No se ha simulado una contraseña en JavaScript porque eso no protegería realmente las funciones.
-El archivo `firestore.rules` que se facilitó inicialmente permite lectura y escritura pública (`allow read, write: if true`). No debe publicarse así para una aplicación compartida. Antes de abrirla a todos hay que configurar Firebase Authentication y reglas que protejan las operaciones de administrador.
+La antigüedad determina la prioridad de selección: 1 es máxima y 5 la más baja. La valoración futbolística se utiliza para equilibrar los equipos.
+
+IMPORTANTE: prototipo local. Los datos se guardan en el navegador y no se sincronizan entre móviles. La protección real de administración y del resumen del partido debe configurarse con Firebase Authentication y Firestore Security Rules antes de publicar.

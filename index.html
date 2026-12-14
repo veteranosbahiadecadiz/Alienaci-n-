@@ -1,189 +1,118 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10233f">
-<title>Fútbol entre amigos</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10233f"><title>Fútbol entre amigos</title>
 <style>
-:root{--navy:#10233f;--blue:#1769c2;--green:#168447;--yellow:#f4c542;--bg:#f3f6fa;--muted:#667085}
+:root{--navy:#10233f;--blue:#1769c2;--yellow:#f4c542;--bg:#f3f6fa;--muted:#667085;--green:#168447}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#182230}
-header{background:linear-gradient(135deg,#10233f,#174b7a);color:white;padding:22px 16px 18px}
-.wrap{max-width:980px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:.3px}header p{margin:5px 0 0;color:#d9e7f7}
-main{max-width:980px;margin:18px auto;padding:0 12px 40px}
-.panel,.card{background:white;border:1px solid #e4e9f0;border-radius:16px;padding:16px;box-shadow:0 3px 14px #10233f0b;margin-bottom:14px}
-.match-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
-input,select{width:100%;padding:11px 12px;border:1px solid #ccd5e1;border-radius:10px;font:inherit;background:white}
-button{border:0;border-radius:11px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:var(--navy);color:white}.blue{background:var(--blue);color:white}.yellow{background:var(--yellow);color:#1e293b}.soft{background:#edf2f7;color:#233247}.danger{background:#fee4e2;color:#9b1c1c}.green{background:#168447;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px;scrollbar-width:thin}
-.tab{white-space:nowrap;background:#e6ebf2;color:#344054}.tab.active{background:var(--navy);color:white}
-section{display:none}section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.team{border-radius:14px;padding:14px;background:#fff;border:2px solid #e1e6ed}
-.team.white{border-color:#cbd5e1}.team.blueTeam{background:#eaf3ff;border-color:#1769c2}
-.team h3{margin:0 0 10px}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #e5eaf0}
-.small{font-size:12px;color:var(--muted)}.notice{padding:10px 12px;border-radius:10px;background:#fff7d6;color:#725400;font-size:13px;margin:12px 0}
-.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#edf2f7;font-size:12px}
-.result{font-size:24px;font-weight:850}.muted{color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tick{color:var(--green);font-size:21px;font-weight:900}.attendee{background:#f0faf4;border-radius:10px;padding:8px 10px;margin:6px 0}
-.event{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:8px;align-items:end;border-top:1px solid #e5eaf0;padding:10px 0}
-.event input,.event select{min-width:0}.candidate{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #e4e9f0;border-radius:10px;margin:7px 0}
-.candidate input{width:auto}.muted-box{padding:12px;border-radius:10px;background:#f7f9fc;color:#667085}
-@media(max-width:620px){.grid,.match-head{grid-template-columns:1fr}.event{grid-template-columns:1fr 1fr}.event button{grid-column:1/-1}h1{font-size:22px}}
-</style>
-</head>
-<body>
-<header><div class="wrap"><h1>⚽ FÚTBOL ENTRE AMIGOS</h1><p>Partido, asistencia, equipos equilibrados y resumen.</p></div></header>
+header{background:linear-gradient(135deg,#10233f,#174b7a);color:white;padding:22px 16px}header .wrap,main{max-width:1050px;margin:auto}h1{margin:0;font-size:24px}header p{margin:5px 0 0;color:#d9e7f7}
+main{padding:16px 12px 40px}.panel{background:white;border:1px solid #e4e9f0;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #10233f0b}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.tab{white-space:nowrap;background:#e6ebf2;color:#344054}.tab.active{background:var(--navy);color:white}
+section{display:none}section.active{display:block}button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--navy);color:white}.blue{background:var(--blue);color:white}.soft{background:#edf2f7;color:#233247}.danger{background:#fee4e2;color:#9b1c1c}.green{background:var(--green);color:white}
+input,select{width:100%;padding:10px 11px;border:1px solid #ccd5e1;border-radius:9px;font:inherit;background:white}label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #e5eaf0}
+.position-group{margin:12px 0}.position-group h3{margin:0 0 6px;color:#174b7a}.pill{display:inline-block;background:#edf2f7;border-radius:99px;padding:3px 8px;font-size:12px}
+.small{font-size:12px;color:var(--muted)}.notice{background:#fff7d6;color:#725400;border-radius:10px;padding:11px;margin:10px 0;font-size:13px}.mutedbox{background:#f7f9fc;padding:12px;border-radius:10px;color:var(--muted)}
+.team{border-radius:14px;padding:14px;border:2px solid #e1e6ed}.team.yellow{background:#fff9db;border-color:#e4bd26}.team.blueTeam{background:#eaf3ff;border-color:#1769c2}.team h3{margin:0 0 8px}
+.event{display:grid;grid-template-columns:80px 1fr auto;gap:8px;align-items:end;border-top:1px solid #e5eaf0;padding:9px 0}.stat{font-size:22px;font-weight:850}
+@media(max-width:650px){.grid,.three{grid-template-columns:1fr}.event{grid-template-columns:1fr 1fr}.event button{grid-column:1/-1}h1{font-size:21px}}
+</style></head>
+<body><header><div class="wrap"><h1>⚽ FÚTBOL ENTRE AMIGOS</h1><p>Gestión de temporadas, asistencia, equipos y estadísticas.</p></div></header>
 <main>
-<nav class="tabs" aria-label="Secciones">
- <button class="tab active" data-tab="match">Partido</button>
- <button class="tab" data-tab="players">Jugadores</button>
- <button class="tab" data-tab="attendance">Asistencia</button>
- <button class="tab" data-tab="teams">Equipos</button>
- <button class="tab" data-tab="matchSummary">Resumen del partido</button>
- <button class="tab" data-tab="mvp">MVP</button>
- <button class="tab" data-tab="summary">Resumen</button>
+<nav class="tabs">
+<button class="tab active" data-tab="match">Partido</button><button class="tab" data-tab="players">Jugadores</button><button class="tab" data-tab="attendance">Asistencia</button><button class="tab" data-tab="admin">Administrador</button><button class="tab" data-tab="teams">Equipos</button><button class="tab" data-tab="matchSummary">Resumen del partido</button><button class="tab" data-tab="mvp">MVP</button><button class="tab" data-tab="seasonSummary">Resumen temporada</button>
 </nav>
 
-<section id="match" class="active">
- <div class="panel">
-  <h2>Datos del partido</h2>
-  <div class="match-head">
-   <div><label for="matchDate">Día</label><input id="matchDate" type="date"></div>
-   <div><label for="matchTime">Hora</label><input id="matchTime" type="time"></div>
-   <div><label for="matchField">Campo</label><input id="matchField" placeholder="Nombre del campo"></div>
-  </div>
-  <div class="actions"><button class="primary" id="saveMatch">Guardar partido</button><button class="soft" id="newMatch">Nuevo partido</button></div>
-  <p class="small" id="matchInfo">Selecciona día, hora y campo.</p>
- </div>
-</section>
+<section id="match" class="active"><div class="panel">
+<h2>Partido</h2><div class="grid three">
+<div><label>Temporada</label><select id="season"></select></div><div><label>Día del partido</label><input id="matchDate" type="date"></div><div><label>Hora</label><input id="matchTime" type="time"></div>
+</div><label>Campo</label><input id="matchField" placeholder="Nombre del campo">
+<div class="actions"><button class="primary" id="saveMatch">Guardar datos</button><button class="soft" id="openAttendance">Administrador: abrir nuevo partido y asistencia</button></div>
+<p class="small" id="matchInfo"></p><div class="notice">La asistencia permanecerá bloqueada hasta que el administrador abra el partido para la fecha seleccionada.</div>
+</div></section>
 
-<section id="players">
- <div class="panel">
-  <h2>Jugadores</h2>
-  <p class="small">Esta lista es pública y solo muestra los nombres.</p>
-  <div id="playersList"></div>
-  <h3>Añadir jugador</h3>
-  <p class="small">La lista pública seguirá mostrando exclusivamente el nombre. La posición y la valoración se guardan como datos internos para equilibrar los equipos.</p>
-  <div class="grid">
-   <div><label for="newPlayerName">Nombre del jugador</label><input id="newPlayerName" placeholder="Nombre y apellidos"></div>
-   <div><label for="newPlayerPosition">Posición</label><select id="newPlayerPosition"><option>Portero</option><option>Defensa</option><option>Centrocampista</option><option>Delantero</option><option>Me da igual</option></select></div>
-   <div><label for="newPlayerRating">Valoración interna (1 a 3)</label><select id="newPlayerRating"><option value="1">1 · Inicial</option><option value="2" selected>2 · Intermedio</option><option value="3">3 · Alto</option></select></div>
-  </div>
-  <div class="actions"><button class="primary" id="addPlayer">Añadir jugador</button></div>
-  <div class="notice">La administración de la plantilla también deberá protegerse con Firebase al publicar la aplicación. La posición y la valoración no aparecen en la lista pública.</div>
- </div>
-</section>
+<section id="players"><div class="panel"><h2>Jugadores por posición</h2><p class="small">La lista pública solo muestra nombres. Un jugador puede aparecer en más de una posición.</p><div id="playersByPosition"></div></div></section>
 
-<section id="attendance">
- <div class="panel">
-  <div class="row"><h2>Asistencia</h2><span class="pill" id="attendanceCount">0 / 26</span></div>
-  <p class="small">Toca el tick para confirmar que asistes. No hay opción de marcar “no voy”. Máximo 26 asistentes.</p>
-  <div id="attendanceList"></div>
- </div>
-</section>
+<section id="attendance"><div class="panel"><div class="row"><h2>Asistencia</h2><span class="pill" id="attCount">0 / 26</span></div><div id="attendanceMatch"></div><div id="attendanceList"></div></div></section>
 
-<section id="teams">
- <div class="panel">
-  <h2>Jugadores que asisten</h2>
-  <p class="small">Lista pública de asistentes confirmados. El tick verde indica asistencia.</p>
-  <div id="confirmedList"></div>
-  <div class="divider"></div>
-  <h3>Crear partido / generar equipos</h3>
-  <p class="small">La creación estará protegida con contraseña de administrador. La contraseña se añadirá más adelante.</p>
-  <div class="notice">Acceso de administrador pendiente de configurar. La generación de equipos está bloqueada por ahora.</div>
-  <div class="actions"><button class="blue" id="makeTeams" disabled>⚖️ Crear equipos equilibrados</button></div>
-  <div id="teamsResult" style="margin-top:14px"></div>
- </div>
-</section>
+<section id="admin"><div class="panel"><h2>Administrador</h2><p class="small">Gestiona jugadores, posiciones, valoración y antigüedad.</p>
+<div class="notice">La contraseña se configurará más adelante. Ahora el panel está en modo de preparación local. Una contraseña dentro de un HTML no proporciona seguridad real; al conectar Firebase se protegerá con autenticación y reglas del servidor.</div>
+<div class="grid">
+<div><label>Nombre del jugador</label><input id="adminName" placeholder="Nombre y apellidos"></div>
+<div><label>Posiciones (puedes elegir varias)</label><div id="positionChecks" class="small"></div></div>
+<div><label>Valoración futbolística (1-5)</label><select id="adminRating"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
+<div><label>Antigüedad / prioridad (1-5)</label><select id="adminSeniority"><option value="1">1 · Máxima prioridad</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 · Prioridad más baja</option></select></div>
+</div><div class="actions"><button class="primary" id="addPlayer">Añadir jugador</button></div><div id="adminPlayers"></div>
+</div></section>
 
-<section id="matchSummary">
- <div class="panel">
-  <h2>Resumen del partido</h2>
-  <p class="small">Anota el resultado y registra los goles y las asistencias del encuentro.</p>
-  <div class="grid">
-   <div><label for="homeName">Equipo 1</label><input id="homeName" value="Equipo 1"></div>
-   <div><label for="awayName">Equipo 2</label><input id="awayName" value="Equipo 2"></div>
-   <div><label for="homeGoals">Goles equipo 1</label><input id="homeGoals" type="number" min="0" value="0"></div>
-   <div><label for="awayGoals">Goles equipo 2</label><input id="awayGoals" type="number" min="0" value="0"></div>
-  </div>
-  <h3>Goles y asistencias</h3>
-  <div id="eventsList"></div>
-  <div class="actions"><button class="soft" id="addEvent">＋ Añadir gol</button><button class="primary" id="saveSummary">Guardar resumen del partido</button></div>
- </div>
-</section>
+<section id="teams"><div class="panel"><h2>Equipos</h2><div id="teamsMatch"></div><p class="small">Se seleccionan como máximo 26 asistentes dando prioridad a antigüedad (1 es la máxima) y equilibrando posiciones y valoración.</p><div class="actions"><button class="blue" id="generateTeams">Crear equipos equilibrados</button></div><div id="teamsResult" style="margin-top:14px"></div></div></section>
 
-<section id="mvp">
- <div class="panel">
-  <h2>Votación MVP</h2>
-  <p class="small">El administrador seleccionará tres candidatos. Los participantes podrán votar por uno de esos tres.</p>
-  <div class="notice">La selección de candidatos y la apertura/cierre de la votación estarán disponibles al configurar la contraseña de administrador.</div>
-  <h3>Candidatos elegidos</h3><div id="mvpCandidates"></div>
-  <h3>Votar al mejor jugador</h3>
-  <label for="voterName">Tu nombre</label><input id="voterName" placeholder="Escribe tu nombre">
-  <label for="mvpChoice">Elige al MVP</label><select id="mvpChoice"><option value="">Selecciona un candidato</option></select>
-  <div class="actions"><button class="primary" id="voteButton" disabled>Enviar voto</button></div>
-  <p class="small" id="voteStatus">La votación se activará cuando el administrador elija los tres candidatos.</p>
- </div>
-</section>
+<section id="matchSummary"><div class="panel"><h2>Resumen del partido</h2><div class="notice">Esta sección requiere permisos de administrador. La protección real se activará al configurar Firebase.</div>
+<div class="grid"><div><label>Equipo amarillo</label><input id="yellowName" value="AMARILLOS"></div><div><label>Equipo azul</label><input id="blueName" value="AZULES"></div><div><label>Goles AMARILLOS</label><input id="yellowScore" type="number" min="0" value="0"></div><div><label>Goles AZULES</label><input id="blueScore" type="number" min="0" value="0"></div></div>
+<h3>Añadir gol</h3><div class="event"><div><label>Minuto</label><input id="goalMinute" type="number" min="0"></div><div><label>Jugador que marca</label><select id="goalPlayer"></select></div><button class="primary" id="addGoal">Añadir gol</button></div><div id="goalsList"></div>
+<h3>Añadir asistencia</h3><p class="small">La asistencia se registra por separado del gol.</p><div class="event"><div><label>Minuto</label><input id="assistMinute" type="number" min="0"></div><div><label>Jugador que asiste</label><select id="assistPlayer"></select></div><button class="primary" id="addAssist">Añadir asistencia</button></div><div id="assistsList"></div>
+<div class="actions"><button class="primary" id="saveMatchSummary">Guardar resultado y resumen</button></div>
+</div></section>
 
-<section id="summary">
- <div class="panel">
-  <h2>Resumen final</h2>
-  <div id="finalSummary"></div>
- </div>
-</section>
+<section id="mvp"><div class="panel"><h2>MVP</h2><p class="small">Selección de tres candidatos pendiente de habilitar para administrador y votación posterior.</p><div id="mvpCandidates" class="mutedbox">Todavía no hay candidatos elegidos.</div></div></section>
 
-<div class="notice">Versión de prueba local: los cambios se guardan en este dispositivo y todavía no se comparten por Internet. Antes de publicar el enlace hay que conectar Firebase y configurar autenticación y permisos reales. No se debe usar una contraseña simulada en el navegador como protección.</div>
+<section id="seasonSummary"><div class="panel"><h2>Resumen de temporada</h2><div class="grid"><div><label>Temporada</label><select id="summarySeason"></select></div></div><p class="small">Acumulado de goles y asistencias por jugador durante la temporada seleccionada.</p><div id="seasonStats"></div></div></section>
+
+<div class="notice">Prototipo local: los datos se guardan en este dispositivo. Para compartirlos entre móviles habrá que conectar Firebase. El archivo de reglas definitivo debe permitir lectura pública de los datos autorizados y reservar las escrituras administrativas a la cuenta del administrador.</div>
 </main>
 <script>
-const KEY='futbol-amigos-v2';
-const initial={players:[],attendance:{},match:{date:'',time:'',field:''},teams:null,events:[],score:{home:0,away:0,homeName:'Equipo 1',awayName:'Equipo 2'},candidates:[],votes:{},mvpWinner:''};
-let state;
-try{state=JSON.parse(localStorage.getItem(KEY)||'null')||initial}catch(e){state=initial}
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='futbol-amigos-v3';
+const POS=['Porteros','Defensas','Centrocampistas','Extremos','Delanteros'];
+const blank={players:[],season:2027,match:{season:2027,date:'',time:'',field:'',attendanceOpen:false},attendance:{},teams:null,score:{yellowName:'AMARILLOS',blueName:'AZULES',yellow:0,blue:0},goals:[],assists:[],seasonStats:{},mvpCandidates:[]};
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'null')||blank}catch(e){state=blank}
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function seasonLabel(y){return `${String(y).slice(-2)}/${String(y+1).slice(-2)}`}
+function selectedPositions(){return [...document.querySelectorAll('.posCheck:checked')].map(x=>x.value)}
 function attendees(){return state.players.filter(p=>state.attendance[p.id]===true)}
-function playerOptions(){return '<option value="">Selecciona jugador</option>'+state.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function playerName(id){return state.players.find(p=>p.id===id)?.name||'Jugador'}
+function options(){return '<option value="">Selecciona jugador</option>'+state.players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}
+function ensureSeason(y){state.seasonStats[y] ||= {};state.players.forEach(p=>state.seasonStats[y][p.id] ||= {goals:0,assists:0})}
 function render(){
+ const years=Array.from({length:16},(_,i)=>2027+i);
+ $('season').innerHTML=years.map(y=>`<option value="${y}" ${Number(state.match.season||state.season)===y?'selected':''}>Temporada ${y}</option>`).join('');
+ $('summarySeason').innerHTML=years.map(y=>`<option value="${y}" ${Number($('summarySeason').value||state.season)===y?'selected':''}>Temporada ${y}/${y+1}</option>`).join('');
  $('matchDate').value=state.match.date||'';$('matchTime').value=state.match.time||'';$('matchField').value=state.match.field||'';
- $('matchInfo').textContent=state.match.date?`Partido: ${state.match.date} · ${state.match.time||'Hora pendiente'} · ${state.match.field||'Campo pendiente'}`:'Selecciona día, hora y campo.';
- $('playersList').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><strong>${esc(p.name)}</strong></div>`).join(''):'<p class="muted-box">Todavía no hay jugadores cargados. El administrador añadirá la plantilla cuando se habilite su acceso.</p>';
- const a=attendees();$('attendanceCount').textContent=`${a.length} / 26`;
- $('attendanceList').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><strong>${esc(p.name)}</strong><button class="${state.attendance[p.id]?'green':'soft'}" onclick="toggleAttendance('${p.id}')" aria-label="Confirmar asistencia de ${esc(p.name)}">${state.attendance[p.id]?'✓ Asiste':'Marcar asistencia'}</button></div>`).join(''):'<p class="muted-box">No hay jugadores registrados.</p>';
- $('confirmedList').innerHTML=a.length?a.map(p=>`<div class="attendee row"><strong>${esc(p.name)}</strong><span class="tick">✓</span></div>`).join(''):'<p class="muted-box">Aún no hay asistencias confirmadas.</p>';
- $('homeName').value=state.score.homeName||'Equipo 1';$('awayName').value=state.score.awayName||'Equipo 2';$('homeGoals').value=state.score.home??0;$('awayGoals').value=state.score.away??0;
- $('eventsList').innerHTML=state.events.length?state.events.map((e,i)=>`<div class="event"><div><label>Minuto</label><input type="number" min="0" value="${esc(e.minute)}" onchange="editEvent(${i},'minute',this.value)"></div><div><label>Gol de</label><select onchange="editEvent(${i},'scorer',this.value)">${playerOptions().replace(`value="${e.scorer}"`,`value="${e.scorer}" selected`)}</select></div><div><label>Asistencia</label><select onchange="editEvent(${i},'assist',this.value)">${playerOptions().replace(`value="${e.assist||''}"`,`value="${e.assist||''}" selected`)}</select></div><button class="danger" onclick="deleteEvent(${i})">Quitar</button></div>`).join(''):'<p class="muted-box">Todavía no se han añadido goles.</p>';
- $('mvpCandidates').innerHTML=state.candidates.length?state.candidates.map(id=>`<div class="candidate"><strong>${esc(state.players.find(p=>p.id===id)?.name||'Jugador')}</strong></div>`).join(''):'<p class="muted-box">El administrador todavía no ha elegido los tres candidatos.</p>';
- $('mvpChoice').innerHTML='<option value="">Selecciona un candidato</option>'+state.candidates.map(id=>`<option value="${id}">${esc(state.players.find(p=>p.id===id)?.name||'Jugador')}</option>`).join('');
- $('voteButton').disabled=state.candidates.length!==3;
- $('voteStatus').textContent=state.candidates.length===3?`Votos recibidos: ${Object.keys(state.votes).length}`:'La votación se activará cuando el administrador elija los tres candidatos.';
- renderFinal();
+ $('matchInfo').textContent=`Temporada ${state.match.season||state.season} · ${state.match.date||'Fecha pendiente'} · ${state.match.time||'Hora pendiente'} · ${state.match.field||'Campo pendiente'} · Asistencia ${state.match.attendanceOpen?'ABIERTA':'CERRADA'}`;
+ const grouped=POS.map(pos=>{let list=state.players.filter(p=>(p.positions||[]).includes(pos));return `<div class="position-group"><h3>${pos}</h3>${list.length?list.map(p=>`<div class="player"><strong>${esc(p.name)}</strong></div>`).join(''):'<p class="small">Sin jugadores asignados.</p>'}</div>`}).join('');
+ $('playersByPosition').innerHTML=state.players.length?grouped:'<p class="mutedbox">Añade jugadores desde Administrador.</p>';
+ $('attendanceMatch').innerHTML=`<div class="mutedbox">Temporada ${state.match.season} · ${esc(state.match.date||'Fecha pendiente')} · ${esc(state.match.time||'Hora pendiente')} · ${esc(state.match.field||'Campo pendiente')}<br><strong>${state.match.attendanceOpen?'Convocatoria abierta':'Convocatoria cerrada por administrador'}</strong></div>`;
+ $('attCount').textContent=`${attendees().length} / 26`;
+ $('attendanceList').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><strong>${esc(p.name)}</strong><button class="${state.attendance[p.id]?'green':'soft'}" ${!state.match.attendanceOpen?'disabled':''} onclick="toggleAttendance('${p.id}')">${state.attendance[p.id]?'✓ Asiste':'Marcar asistencia'}</button></div>`).join(''):'<p class="mutedbox">No hay jugadores registrados.</p>';
+ $('positionChecks').innerHTML=POS.map(pos=>`<label style="display:inline-flex;align-items:center;gap:5px;margin-right:10px"><input class="posCheck" type="checkbox" value="${pos}" style="width:auto">${pos}</label>`).join('');
+ $('adminPlayers').innerHTML=state.players.length?state.players.map(p=>`<div class="player"><div><strong>${esc(p.name)}</strong><div class="small">${(p.positions||[]).join(', ')||'Sin posición'} · Valoración ${p.rating||3}/5 · Antigüedad ${p.seniority||3}/5</div></div><button class="danger" onclick="removePlayer('${p.id}')">Eliminar</button></div>`).join(''):'<p class="mutedbox">No hay jugadores registrados.</p>';
+ $('teamsMatch').innerHTML=`<div class="mutedbox">Temporada ${state.match.season} · ${esc(state.match.date||'Fecha pendiente')} · ${esc(state.match.field||'Campo pendiente')} · ${attendees().length} asistentes</div>`;
+ $('goalPlayer').innerHTML=options();$('assistPlayer').innerHTML=options();
+ $('yellowName').value=state.score.yellowName||'AMARILLOS';$('blueName').value=state.score.blueName||'AZULES';$('yellowScore').value=state.score.yellow||0;$('blueScore').value=state.score.blue||0;
+ $('goalsList').innerHTML=state.goals.length?state.goals.map((g,i)=>`<div class="player"><span>⚽ ${g.minute||'—'}’ · ${esc(playerName(g.playerId))}</span><button class="danger" onclick="removeEvent('goals',${i})">Eliminar</button></div>`).join(''):'<p class="small">No hay goles registrados.</p>';
+ $('assistsList').innerHTML=state.assists.length?state.assists.map((a,i)=>`<div class="player"><span>🅰️ ${a.minute||'—'}’ · ${esc(playerName(a.playerId))}</span><button class="danger" onclick="removeEvent('assists',${i})">Eliminar</button></div>`).join(''):'<p class="small">No hay asistencias registradas.</p>';
+ $('mvpCandidates').innerHTML=state.mvpCandidates.length?state.mvpCandidates.map(id=>esc(playerName(id))).join(' · '):'Todavía no hay candidatos elegidos.';
+ renderSeason();
 }
-function renderFinal(){
- const h=state.score, winner=state.mvpWinner?state.players.find(p=>p.id===state.mvpWinner)?.name:'Pendiente';
- const goals=state.events.length?state.events.map(e=>{let scorer=state.players.find(p=>p.id===e.scorer)?.name||'Sin asignar';let assist=state.players.find(p=>p.id===e.assist)?.name||'Sin asistencia';return `<div class="player"><span>⚽ ${esc(e.minute||'—')}’ · ${esc(scorer)}</span><span class="small">Asistencia: ${esc(assist)}</span></div>`}).join(''):'<p class="muted">Sin goles registrados.</p>';
- $('finalSummary').innerHTML=`<p class="small">${esc(state.match.date||'Fecha pendiente')} · ${esc(state.match.time||'Hora pendiente')} · ${esc(state.match.field||'Campo pendiente')}</p><div class="result">${esc(h.homeName)} ${Number(h.home)||0} - ${Number(h.away)||0} ${esc(h.awayName)}</div><h3>Goles y asistencias</h3>${goals}<h3>🏆 MVP</h3><p><strong>${esc(winner)}</strong></p>`;
+function renderSeason(){
+ const y=Number($('summarySeason').value||state.season);ensureSeason(y);
+ const rows=state.players.map(p=>({name:p.name,...(state.seasonStats[y][p.id]||{goals:0,assists:0})})).sort((a,b)=>b.goals-a.goals||b.assists-a.assists);
+ $('seasonStats').innerHTML=rows.length?rows.map(p=>`<div class="player"><strong>${esc(p.name)}</strong><span>⚽ ${p.goals} goles · 🅰️ ${p.assists} asistencias</span></div>`).join(''):'<p class="mutedbox">Todavía no hay jugadores.</p>';
 }
-window.toggleAttendance=id=>{
- const currently=!!state.attendance[id];
- if(!currently&&attendees().length>=26){alert('No se pueden confirmar más de 26 jugadores.');return}
- state.attendance[id]=!currently;save();
-};
-window.editEvent=(i,k,v)=>{state.events[i][k]=k==='minute'?Number(v):v;save()};
-window.deleteEvent=i=>{state.events.splice(i,1);save()};
-$('addPlayer').onclick=()=>{const name=$('newPlayerName').value.trim();if(!name)return alert('Escribe el nombre del jugador.');if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Ese jugador ya está registrado.');state.players.push({id:crypto.randomUUID(),name,position:$('newPlayerPosition').value,rating:Number($('newPlayerRating').value)});$('newPlayerName').value='';save()};
-$('saveMatch').onclick=()=>{state.match={date:$('matchDate').value,time:$('matchTime').value,field:$('matchField').value.trim()};save()};
-$('newMatch').onclick=()=>{if(!confirm('¿Empezar un partido nuevo? Se reiniciarán asistencia, resultado, goles, candidatos y votos.'))return;state.match={date:'',time:'',field:''};state.attendance={};state.teams=null;state.events=[];state.score={home:0,away:0,homeName:'Equipo 1',awayName:'Equipo 2'};state.candidates=[];state.votes={};state.mvpWinner='';save()};
-$('addEvent').onclick=()=>{state.events.push({minute:'',scorer:'',assist:''});render()};
-$('saveSummary').onclick=()=>{state.score={home:Math.max(0,Number($('homeGoals').value)||0),away:Math.max(0,Number($('awayGoals').value)||0),homeName:$('homeName').value.trim()||'Equipo 1',awayName:$('awayName').value.trim()||'Equipo 2'};save();alert('Resumen del partido guardado.')};
-$('voteButton').onclick=()=>{const voter=$('voterName').value.trim(),choice=$('mvpChoice').value;if(!voter||!choice)return alert('Escribe tu nombre y selecciona un candidato.');if(state.votes[voter])return alert('Ya has votado.');state.votes[voter]=choice;const counts={};Object.values(state.votes).forEach(id=>counts[id]=(counts[id]||0)+1);const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);if(sorted.length)state.mvpWinner=sorted[0][0];save();alert('Voto registrado.')};
-window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))})});
+window.toggleAttendance=id=>{if(!state.match.attendanceOpen)return alert('El administrador todavía no ha abierto la asistencia.');if(!state.attendance[id]&&attendees().length>=26)return alert('El máximo permitido es 26 asistentes.');state.attendance[id]=!state.attendance[id];save()};
+window.removePlayer=id=>{if(!confirm('¿Eliminar este jugador?'))return;state.players=state.players.filter(p=>p.id!==id);delete state.attendance[id];save()};
+window.removeEvent=(kind,i)=>{const ev=state[kind].splice(i,1)[0];const y=state.match.season;ensureSeason(y);const stat=state.seasonStats[y][ev.playerId];if(stat)stat[kind==='goals'?'goals':'assists']=Math.max(0,stat[kind==='goals'?'goals':'assists']-1);save()};
+$('saveMatch').onclick=()=>{state.match.season=Number($('season').value);state.season=state.match.season;state.match.date=$('matchDate').value;state.match.time=$('matchTime').value;state.match.field=$('matchField').value.trim();save()};
+$('openAttendance').onclick=()=>{const date=$('matchDate').value;if(!date)return alert('Selecciona primero la fecha del partido.');if(!confirm(`¿Abrir un nuevo partido para ${date}? Se reiniciará la asistencia de este encuentro.`))return;state.match={season:Number($('season').value),date,time:$('matchTime').value,field:$('matchField').value.trim(),attendanceOpen:true};state.season=state.match.season;state.attendance={};state.teams=null;state.goals=[];state.assists=[];state.score={yellowName:'AMARILLOS',blueName:'AZULES',yellow:0,blue:0};save()};
+$('addPlayer').onclick=()=>{const name=$('adminName').value.trim(),positions=selectedPositions();if(!name)return alert('Escribe el nombre.');if(!positions.length)return alert('Selecciona al menos una posición.');if(state.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Ese jugador ya existe.');state.players.push({id:crypto.randomUUID(),name,positions,rating:Number($('adminRating').value),seniority:Number($('adminSeniority').value)});$('adminName').value='';save()};
+$('generateTeams').onclick=()=>{let list=attendees().slice().sort((a,b)=>(a.seniority||3)-(b.seniority||3)||(b.rating||3)-(a.rating||3));list=list.slice(0,26);if(list.length<2)return alert('Se necesitan al menos dos asistentes.');let yellow=[],blue=[],ys=0,bs=0;const posCount=(arr,pos)=>arr.filter(p=>(p.positions||[]).includes(pos)).length;
+list.sort((a,b)=>(a.seniority||3)-(b.seniority||3));for(const p of list){let scoreY=ys+(p.rating||3),scoreB=bs+(p.rating||3);let yPos=(p.positions||[]).reduce((n,pos)=>n+posCount(yellow,pos),0),bPos=(p.positions||[]).reduce((n,pos)=>n+posCount(blue,pos),0);let putY=yellow.length<13&&(blue.length>=13||(yellow.length<13&&(scoreY<=scoreB||(scoreY===scoreB&&yPos<=bPos))));if(putY){yellow.push(p);ys+=p.rating||3}else{blue.push(p);bs+=p.rating||3}}
+state.teams={yellow:yellow.map(p=>p.id),blue:blue.map(p=>p.id)};save();
+$('teamsResult').innerHTML=`<div class="grid"><div class="team yellow"><h3>🟡 AMARILLOS</h3>${yellow.map(p=>`<div class="player">${esc(p.name)}</div>`).join('')}<strong>Valoración total: ${ys}</strong></div><div class="team blueTeam"><h3>🔵 AZULES</h3>${blue.map(p=>`<div class="player">${esc(p.name)}</div>`).join('')}<strong>Valoración total: ${bs}</strong></div></div>`};
+$('addGoal').onclick=()=>{const playerId=$('goalPlayer').value;if(!playerId)return alert('Selecciona quién ha marcado.');const minute=Number($('goalMinute').value)||0;state.goals.push({playerId,minute});const y=state.match.season;ensureSeason(y);state.seasonStats[y][playerId].goals++;save();$('goalMinute').value=''};
+$('addAssist').onclick=()=>{const playerId=$('assistPlayer').value;if(!playerId)return alert('Selecciona quién ha dado la asistencia.');const minute=Number($('assistMinute').value)||0;state.assists.push({playerId,minute});const y=state.match.season;ensureSeason(y);state.seasonStats[y][playerId].assists++;save();$('assistMinute').value=''};
+$('saveMatchSummary').onclick=()=>{state.score={yellowName:'AMARILLOS',blueName:'AZULES',yellow:Math.max(0,Number($('yellowScore').value)||0),blue:Math.max(0,Number($('blueScore').value)||0)};save();alert('Resultado guardado.')};
+$('summarySeason').onchange=renderSeason;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='seasonSummary')renderSeason()});
 render();
-</script>
-</body></html>
+</script></body></html>

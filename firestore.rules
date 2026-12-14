@@ -1,8 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    // Plantilla cerrada por defecto. Sustituir ADMIN_UID por el UID real
-    // de la cuenta administradora al configurar Firebase Authentication.
+  match /databases/{database/documents {
     match /{document=**} {
       allow read: if request.auth != null;
       allow write: if request.auth != null && request.auth.uid == 'ADMIN_UID';
