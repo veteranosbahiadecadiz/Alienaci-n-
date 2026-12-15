@@ -1,0 +1,22 @@
+VETERANOS BAHÍA DE CÁDIZ — CONVOCATORIA PÚBLICA
+
+CAMBIOS
+- Los jugadores pueden apuntarse desde la pestaña Convocatoria sin introducir correo ni contraseña.
+- La aplicación inicia sesión anónima en Firebase en segundo plano; el jugador no tiene que hacer ningún inicio de sesión visible.
+- Las inscripciones se guardan por partido en Firestore y se actualizan en tiempo real en los móviles.
+- La lista de jugadores de Convocatoria se muestra por orden alfabético.
+- El administrador puede retirar una inscripción desde la gestión de convocatoria.
+- Se mantiene el límite visual de 30 plazas.
+- El año de temporada se introduce manualmente y se permite cualquier año válido.
+
+INSTALACIÓN
+1. Sustituir index.html y escudo-bahia.webp en GitHub Pages.
+2. En Firebase Console > Firestore Database > Rules, sustituir las reglas por firestore.rules y pulsar Publicar.
+3. En Firebase Authentication > Sign-in method, mantener habilitado Anonymous y Email/Password.
+4. No borrar el documento usuarios/{UID_ADMIN} con rol = admin.
+5. Recargar la web en los móviles.
+
+IMPORTANTE SOBRE LA INSCRIPCIÓN ABIERTA
+La inscripción no solicita contraseña ni muestra una pantalla de acceso, pero utiliza Firebase Anonymous Authentication en segundo plano para poder escribir de forma limitada en Firestore.
+Como no se verifica la identidad del jugador, cualquiera que acceda a la convocatoria podría intentar apuntar a otro nombre. El sistema limita cada inscripción a un registro por jugador y vincula su creación al UID anónimo del dispositivo, pero esto no demuestra quién es la persona real.
+El máximo de 30 plazas se comprueba en la interfaz; para imponer un límite transaccional invulnerable a solicitudes simultáneas y abuso automatizado sería necesario añadir una Cloud Function o backend seguro.
