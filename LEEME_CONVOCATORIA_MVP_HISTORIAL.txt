@@ -1,34 +1,18 @@
-VETERANOS BAHÍA DE CÁDIZ — EQUIPOS, RESUMEN Y MVP PRIVADO
+VETERANOS BAHÍA DE CÁDIZ
 
-ARCHIVOS
-- index.html: aplicación actualizada.
-- escudo-bahia.webp: escudo del club.
-- firestore.rules: reglas Firestore para proteger los votos MVP.
+Contenido:
+- index.html: aplicación web.
+- escudo-bahia.webp: escudo de la aplicación.
+- firestore.rules: reglas de seguridad de Firebase.
 
-CAMBIOS INCLUIDOS
-1. En Resumen del partido aparecen los jugadores asignados en Equipos, separados en AMARILLOS y AZULES.
-2. Se mantiene el límite de 13 jugadores por equipo (26 en total).
-3. Los votos individuales y el recuento provisional MVP se guardan en convocatorias/{idPartido}/votos/{UID}; solo los administradores pueden leer esa colección.
-4. El administrador puede consultar el número de votos de cada candidato en Administrador > Gestión del MVP.
-5. Al cerrar la votación, la aplicación calcula y publica únicamente los porcentajes de cada candidato. El público no ve votos individuales ni recuentos absolutos.
-6. Firebase comprueba además que la votación del partido está abierta y que el candidato pertenece a la lista publicada antes de aceptar un voto.
-7. Cada UID autenticado solo puede crear un voto por partido; no puede modificarlo.
+INSCRIPCIÓN POR DISPOSITIVO
+- Cada dispositivo autenticado en Firebase tiene un UID anónimo persistente.
+- En cada convocatoria, ese UID solo puede crear una inscripción.
+- No se puede apuntar a dos jugadores distintos desde el mismo dispositivo en la misma convocatoria.
+- Una convocatoria nueva permite una inscripción nueva desde ese dispositivo.
+- El administrador puede retirar una inscripción desde la gestión de asistentes.
+- Firebase impide duplicar la inscripción aunque se intente repetir la acción o se borre la marca local del navegador.
 
-INSTALACIÓN
-1. En GitHub Pages, sustituye index.html y escudo-bahia.webp por los de este ZIP.
-2. En Firebase > Firestore Database > Rules, sustituye todo el contenido por firestore.rules y pulsa Publicar.
-3. En Firebase Authentication > Sign-in method, mantén habilitados Anonymous y Email/Password.
-4. Comprueba que existe usuarios/{UID_ADMIN} con el campo rol (tipo string) igual a admin.
-5. Recarga la web después de publicar ambos cambios.
+Nota: esta limitación identifica la instalación/navegador mediante la sesión anónima de Firebase. Si se borran los datos de la aplicación/navegador, se reinstala o se utiliza otro navegador, Firebase puede crear una identidad nueva. Ninguna aplicación web puede identificar de forma infalible un dispositivo físico sin un sistema de cuenta o registro personal.
 
-IMPORTANTE PARA UNA VOTACIÓN QUE YA ESTUVIERA ABIERTA
-Al entrar en Administrador > Gestión del MVP, la aplicación sincroniza el documento de control de los partidos existentes. Si una votación abierta antigua no permite votar tras actualizar, entra en ese partido y pulsa de nuevo Publicar candidatos (los candidatos ya seleccionados aparecerán marcados). Esto crea el documento de control necesario para las nuevas reglas.
-
-RUTAS FIRESTORE
-- Estado público de la app: app/estado (solo administrador puede escribir).
-- Control de votación por partido: convocatorias/{idPartido} (solo administrador).
-- Inscripciones: convocatorias/{idPartido}/inscritos/{idJugador}.
-- Votos privados: convocatorias/{idPartido}/votos/{UID}.
-
-NOTA SOBRE IDENTIDAD
-La votación usa autenticación anónima de Firebase: limita a un voto por UID/dispositivo/sesión persistente, pero no verifica por sí sola la identidad civil del jugador. La protección de lectura de votos sí se aplica en Firebase, no solo en la interfaz.
+IMPORTANTE: publica las reglas incluidas en firestore.rules en Firebase Console > Firestore Database > Rules y pulsa Publicar. Para subir la aplicación, sustituye los archivos de la versión anterior por los incluidos en este ZIP.
