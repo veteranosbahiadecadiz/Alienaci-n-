@@ -1,22 +1,25 @@
-VETERANOS BAHÍA DE CÁDIZ — CONVOCATORIA PÚBLICA
+VETERANOS BAHÍA DE CÁDIZ — CORRECCIÓN DE INSCRIPCIÓN EN CONVOCATORIA
 
-CAMBIOS
-- Los jugadores pueden apuntarse desde la pestaña Convocatoria sin introducir correo ni contraseña.
-- La aplicación inicia sesión anónima en Firebase en segundo plano; el jugador no tiene que hacer ningún inicio de sesión visible.
-- Las inscripciones se guardan por partido en Firestore y se actualizan en tiempo real en los móviles.
-- La lista de jugadores de Convocatoria se muestra por orden alfabético.
-- El administrador puede retirar una inscripción desde la gestión de convocatoria.
-- Se mantiene el límite visual de 30 plazas.
-- El año de temporada se introduce manualmente y se permite cualquier año válido.
+ARCHIVOS
+- index.html: aplicación corregida.
+- escudo-bahia.webp: escudo del club.
+- firestore.rules: reglas corregidas para permitir inscripciones públicas seguras.
 
-INSTALACIÓN
-1. Sustituir index.html y escudo-bahia.webp en GitHub Pages.
-2. En Firebase Console > Firestore Database > Rules, sustituir las reglas por firestore.rules y pulsar Publicar.
-3. En Firebase Authentication > Sign-in method, mantener habilitado Anonymous y Email/Password.
-4. No borrar el documento usuarios/{UID_ADMIN} con rol = admin.
-5. Recargar la web en los móviles.
+CORRECCIÓN
+El error invalid-argument se debía a una ruta de Firestore con un número incorrecto de segmentos. La aplicación y las reglas usan ahora la ruta válida:
+convocatorias/{idDelPartido}/inscritos/{idDelJugador}
 
-IMPORTANTE SOBRE LA INSCRIPCIÓN ABIERTA
-La inscripción no solicita contraseña ni muestra una pantalla de acceso, pero utiliza Firebase Anonymous Authentication en segundo plano para poder escribir de forma limitada en Firestore.
-Como no se verifica la identidad del jugador, cualquiera que acceda a la convocatoria podría intentar apuntar a otro nombre. El sistema limita cada inscripción a un registro por jugador y vincula su creación al UID anónimo del dispositivo, pero esto no demuestra quién es la persona real.
-El máximo de 30 plazas se comprueba en la interfaz; para imponer un límite transaccional invulnerable a solicitudes simultáneas y abuso automatizado sería necesario añadir una Cloud Function o backend seguro.
+Los jugadores pueden apuntarse sin introducir correo ni contraseña. Firebase inicia sesión anónima automáticamente. La lista pública se actualiza en tiempo real y se muestra por orden alfabético.
+
+INSTALACIÓN OBLIGATORIA
+1. Sustituye index.html y escudo-bahia.webp en GitHub Pages por los archivos de este ZIP.
+2. En Firebase Console > Firestore Database > Rules, sustituye las reglas por el contenido de firestore.rules y pulsa Publicar.
+3. Comprueba en Firebase Authentication > Sign-in method que Anonymous esté habilitado.
+4. Espera a que GitHub Pages publique y recarga la web. En el móvil, si sigue apareciendo la versión anterior, fuerza la recarga o borra la caché del sitio.
+
+SEGURIDAD Y LIMITACIONES
+- Los visitantes no necesitan iniciar sesión manualmente.
+- La autenticación anónima identifica el dispositivo/sesión, no verifica la identidad real del jugador.
+- Las inscripciones solo pueden crearse; no pueden modificarse ni borrarse por el público.
+- El administrador puede borrar inscripciones.
+- El documento principal app/estado sigue siendo editable solo por el administrador.
