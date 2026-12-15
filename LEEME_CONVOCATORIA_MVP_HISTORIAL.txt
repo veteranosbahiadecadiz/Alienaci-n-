@@ -1,25 +1,34 @@
-VETERANOS BAHÍA DE CÁDIZ — MVP, GOLES/ASISTENCIAS E HISTORIAL DE PARTIDOS
+VETERANOS BAHÍA DE CÁDIZ — EQUIPOS, RESUMEN Y MVP PRIVADO
 
 ARCHIVOS
 - index.html: aplicación actualizada.
 - escudo-bahia.webp: escudo del club.
-- firestore.rules: reglas Firestore actualizadas para convocatoria pública y votos MVP.
+- firestore.rules: reglas Firestore para proteger los votos MVP.
 
-CAMBIOS
-1. La pestaña pública MVP permite elegir el partido y muestra los candidatos publicados para ese encuentro.
-2. Los jugadores pueden emitir un voto MVP desde su sesión anónima de Firebase. Cada UID puede crear un único voto por partido.
-3. Se añade historial MVP seleccionable por fecha de partido cerrado.
-4. En Administrador, “Datos y resumen” pasa a llamarse “Goles / Asistencias”. Esa pantalla contiene únicamente la selección de partido, alta/baja de goles y asistencias, marcador y botón de cierre.
-5. Al guardar goles y asistencias, se cierra la votación MVP, se guarda el resumen, se cierra la convocatoria y se archiva el partido.
-6. En “Resumen del partido” se pueden consultar partidos cerrados por fecha. Cada resumen incluye resultado, convocatoria, goles, asistencias y MVP.
-7. Se conservan en “Partido” las opciones para editar datos o borrar un partido y su convocatoria.
+CAMBIOS INCLUIDOS
+1. En Resumen del partido aparecen los jugadores asignados en Equipos, separados en AMARILLOS y AZULES.
+2. Se mantiene el límite de 13 jugadores por equipo (26 en total).
+3. Los votos individuales y el recuento provisional MVP se guardan en convocatorias/{idPartido}/votos/{UID}; solo los administradores pueden leer esa colección.
+4. El administrador puede consultar el número de votos de cada candidato en Administrador > Gestión del MVP.
+5. Al cerrar la votación, la aplicación calcula y publica únicamente los porcentajes de cada candidato. El público no ve votos individuales ni recuentos absolutos.
+6. Firebase comprueba además que la votación del partido está abierta y que el candidato pertenece a la lista publicada antes de aceptar un voto.
+7. Cada UID autenticado solo puede crear un voto por partido; no puede modificarlo.
 
 INSTALACIÓN
-1. Sustituye index.html y escudo-bahia.webp en GitHub Pages.
-2. En Firebase > Firestore Database > Rules, sustituye las reglas por firestore.rules y pulsa Publicar.
-3. En Firebase Authentication > Sign-in method, mantén habilitado Anonymous.
-4. Comprueba que el usuario administrador conserva su documento usuarios/{UID} con rol = "admin".
-5. Recarga la web. Si el móvil muestra la versión anterior, fuerza la recarga o borra la caché del sitio.
+1. En GitHub Pages, sustituye index.html y escudo-bahia.webp por los de este ZIP.
+2. En Firebase > Firestore Database > Rules, sustituye todo el contenido por firestore.rules y pulsa Publicar.
+3. En Firebase Authentication > Sign-in method, mantén habilitados Anonymous y Email/Password.
+4. Comprueba que existe usuarios/{UID_ADMIN} con el campo rol (tipo string) igual a admin.
+5. Recarga la web después de publicar ambos cambios.
 
-NOTA SOBRE LOS VOTOS
-Los votos se guardan en convocatorias/{idPartido}/votos/{UID}. La autenticación anónima limita a un voto por UID/dispositivo/sesión persistente; no verifica la identidad civil del jugador. La interfaz impide votar después de cerrar la votación. Las reglas permiten crear el documento de voto solo para el UID autenticado y no permiten modificarlo.
+IMPORTANTE PARA UNA VOTACIÓN QUE YA ESTUVIERA ABIERTA
+Al entrar en Administrador > Gestión del MVP, la aplicación sincroniza el documento de control de los partidos existentes. Si una votación abierta antigua no permite votar tras actualizar, entra en ese partido y pulsa de nuevo Publicar candidatos (los candidatos ya seleccionados aparecerán marcados). Esto crea el documento de control necesario para las nuevas reglas.
+
+RUTAS FIRESTORE
+- Estado público de la app: app/estado (solo administrador puede escribir).
+- Control de votación por partido: convocatorias/{idPartido} (solo administrador).
+- Inscripciones: convocatorias/{idPartido}/inscritos/{idJugador}.
+- Votos privados: convocatorias/{idPartido}/votos/{UID}.
+
+NOTA SOBRE IDENTIDAD
+La votación usa autenticación anónima de Firebase: limita a un voto por UID/dispositivo/sesión persistente, pero no verifica por sí sola la identidad civil del jugador. La protección de lectura de votos sí se aplica en Firebase, no solo en la interfaz.

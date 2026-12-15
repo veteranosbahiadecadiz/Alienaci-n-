@@ -1,53 +1,67 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
+    function signedIn() {
+      return request.auth != null;
+    }
+
     function isAdmin() {
       return signedIn()
         && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
         && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.rol == 'admin';
     }
 
+    // Estado general de la aplicación: lectura pública, escritura solo administrador.
     match /app/estado {
       allow read: if true;
       allow create, update: if isAdmin();
       allow delete: if false;
     }
 
-    // Ruta válida: colección /convocatorias/{partido}/inscritos/{jugador}.
-    // Los visitantes se autentican anónimamente en segundo plano.
-    match /convocatorias/{matchId}/inscritos/{playerId} {
-      allow read: if true;
-      allow create: if signedIn()
-        && request.resource.data.keys().hasOnly(['playerId', 'uid', 'createdAt'])
-        && request.resource.data.keys().hasAll(['playerId', 'uid', 'createdAt'])
-        && request.resource.data.playerId == playerId
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.createdAt == request.time;
-      allow update: if false;
-      allow delete: if isAdmin();
+    // Documento de control MVP por partido. Solo el administrador lo gestiona.
+    // Las reglas de votos consultan aquí candidatos y estado de la votación.
+    match /convocatorias/{matchId} {
+      allow read, write: if isAdmin();
+
+      // Inscripciones públicas de la convocatoria.
+      match /inscritos/{playerId} {
+        allow read: if true;
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['playerId', 'uid', 'createdAt'])
+          && request.resource.data.keys().hasAll(['playerId', 'uid', 'createdAt'])
+          && request.resource.data.playerId == playerId
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+
+      // Votos MVP: cada UID puede crear un único voto. Nunca se leen públicamente.
+      match /votos/{voterUid} {
+        allow read: if isAdmin();
+        allow create: if signedIn()
+          && request.auth.uid == voterUid
+          && exists(/databases/$(database)/documents/convocatorias/$(matchId))
+          && get(/databases/$(database)/documents/convocatorias/$(matchId)).data.open == true
+          && get(/databases/$(database)/documents/convocatorias/$(matchId)).data.candidates is list
+          && get(/databases/$(database)/documents/convocatorias/$(matchId)).data.candidates.hasAny([request.resource.data.candidateId])
+          && request.resource.data.keys().hasOnly(['uid', 'candidateId', 'createdAt'])
+          && request.resource.data.keys().hasAll(['uid', 'candidateId', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.candidateId is string
+          && request.resource.data.createdAt == request.time;
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
     }
 
-
-    // Votos MVP: cada sesión autenticada anónimamente puede votar una sola vez por partido.
-    match /convocatorias/{matchId}/votos/{voterUid} {
-      allow read: if true;
-      allow create: if signedIn()
-        && request.auth.uid == voterUid
-        && request.resource.data.keys().hasOnly(['uid', 'candidateId', 'createdAt'])
-        && request.resource.data.keys().hasAll(['uid', 'candidateId', 'createdAt'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.candidateId is string
-        && request.resource.data.createdAt == request.time;
-      allow update: if false;
-      allow delete: if isAdmin();
-    }
-
+    // Cada usuario solo puede consultar su propio documento de perfil.
     match /usuarios/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow write: if false;
     }
 
+    // Denegar cualquier otra ruta no declarada.
     match /{document=**} {
       allow read, write: if false;
     }
